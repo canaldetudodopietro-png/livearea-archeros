@@ -1,0 +1,353 @@
+# LiveArea: a theme for archr-launcher inspired by the PS Vita home screen.
+# Consoles and games are glass bubbles over a blue wave wallpaper, with the
+# focused bubble lifted and its name under the grid.
+# Everything not written here comes from the default theme (Grafite).
+name = { en = "LiveArea", pt_BR = "LiveArea", es = "LiveArea", ru = "LiveArea" }
+description = { en = "PS Vita LiveArea style: glass bubbles and blue waves for consoles and games.", pt_BR = "Estilo LiveArea do PS Vita: bolhas de vidro e ondas azuis para consoles e jogos.", es = "Estilo LiveArea de PS Vita: burbujas de vidrio y olas azules para consolas y juegos.", ru = "Стиль LiveArea с PS Vita: стеклянные пузыри и синие волны для консолей и игр." }
+version = "1.0.0"
+min_launcher = "0.6.2"
+
+# LiveArea palette: deep blue, white text, cyan accent.
+background = "#0A2A6E"
+surface = "#123C8C"
+surface_elevated = "#1A4CA8"
+border = "#2E67CC"
+badge = "#285FBE"
+text = "#FFFFFF"
+text_secondary = "#DCE9FF"
+muted = "#A9C4F5"
+dim = "#7FA0DD"
+accent = "#35C4FF"
+accent_text = "#06224F"
+accent_text_secondary = "#0B3A7A"
+success = "#4CD964"
+warning = "#FFCC00"
+danger = "#FF453A"
+scrim = "#041233B3"
+
+font_scale = 1.0
+font_min = 8
+
+# Corners and finish.
+corners = 1.0
+border_width = 1
+radius_item = 0.041667
+radius_card = 0.0625
+
+# Soft blue shadow under panels and bubbles, glass material, lifted focus and
+# spring motion.
+shadow = "soft"
+shadow_color = "#02102ED9"
+shadow_blur = 0.06
+shadow_offset = 0.03
+glass = { fill = "#FFFFFF26", border = "#FFFFFF66", highlight = "#FFFFFF99", blur = 0.05 }
+focus = "lift"
+focus_scale = 1.1
+focus_ring = { color = "#FFFFFF", width = 2 }
+motion = "spring"
+title_tracking = -0.02
+caps_tracking = 0.12
+gradient = { from = "#1B63D8", to = "#0A2A6E", angle = 90 }
+
+# The LiveArea wallpaper (blue waves, translucent ribbons, halftone dots).
+background_image = "images/wallpaper.jpg"
+
+# Bubble grid geometry per screen shape. Sizes in the free screens below are
+# fractions of the screen height; rectangles are screen fractions.
+# Classic 640x480: cells 125x120; square 720x720: 137x137; wide: about 126x113.
+[vars]
+gx = 0.075
+gy = 0.16
+gw = 0.85
+gh = 0.53
+bubble = 0.112
+gap = 0.03
+name_y = 0.715
+meta_y = 0.79
+
+[aspect.square.vars]
+gy = 0.145
+gh = 0.41
+bubble = 0.088
+name_y = 0.605
+meta_y = 0.68
+
+[aspect.wide.vars]
+gx = 0.18
+gy = 0.16
+gw = 0.64
+gh = 0.5
+bubble = 0.112
+name_y = 0.70
+meta_y = 0.775
+
+# One table per screen (launcher 3.1): glass cards, capsule hints, hero
+# details, sidebar Settings with colored tiles.
+[toast]
+position = "top"
+width = 0.75
+icon = "circle"
+style = "glass"
+
+[hints]
+style = "capsule"
+position = "right"
+lit = true
+
+[status]
+style = "glass"
+clock = "text"
+rect = { x = 0.615, y = 0.01, w = 0.355, h = 0.085 }
+
+[header]
+style = "capsule"
+
+[dialog]
+width = 0.625
+radius = 0.054
+icon = true
+buttons = "row"
+style = "glass"
+
+[start]
+style = "control"
+
+[menu]
+style = "context"
+
+[details]
+style = "hero"
+shelf = true
+
+[achievements]
+progress = { x = 0.05, y = 0.11, w = 0.9, h = 0.18, style = "ring" }
+list = { x = 0.05, y = 0.32, w = 0.9, h = 0.56 }
+style = "glass"
+row = 0.1
+gap = 0
+badge = 0.075
+badge_radius = 0.02
+
+[saves]
+style = "preview"
+preview = { x = 0.05, y = 0.12, w = 0.55, h = 0.72 }
+list = { x = 0.625, y = 0.12, w = 0.325, h = 0.72 }
+
+[shots]
+sections = true
+columns = 4
+gap = 0.025
+radius = 0.025
+
+[switcher]
+cards = "depth"
+card = { x = 0.22, y = 0.17, w = 0.56, h = 0.52 }
+info = { x = 0.0, y = 0.74, w = 1.0, h = 0.14 }
+
+[resume]
+style = "title"
+backdrop = { blur = 0.075, opacity = 0.5 }
+
+[search]
+style = "field"
+
+[keyboard]
+sheet = true
+key = { h = 0.075, gap = 0.0125, radius = 0.025 }
+
+[osd]
+style = "capsule"
+position = "right"
+fill = "#FFFFFF"
+track = "#0A2A6EB3"
+radius = 0.0375
+
+[settings]
+layout = "sidebar"
+sidebar = { x = 0.022, w = 0.334, style = "glass", title = 0.046 }
+row = 0.075
+icon = "tile"
+groups = "inset"
+title = "below"
+
+[settings.icon_colors]
+network = "#35C4FF"
+sound = "#FF6B9D"
+controls = "#5CE08A"
+games = "#FFB340"
+library = "#4FD2E8"
+appearance = "#B78CFF"
+achievements = "#FFD45C"
+power = "#5BE3B0"
+performance = "#FF7A6B"
+storage = "#46B5FF"
+region = "#8E8CFF"
+system = "#9DB4E0"
+
+# The LiveArea view ("lista" is the view id a fresh install starts on, so the
+# theme opens here): glass bubbles for consoles (Systems screen) and for
+# games (Games screen), the focused item's name below the grid.
+[view.lista]
+name = { en = "LiveArea", pt_BR = "LiveArea", es = "LiveArea", ru = "LiveArea" }
+
+# ---------------------------------------------------------------- Systems
+# One bubble per console: systems/<id>.png (PS Vita glass ball with the
+# console inside), falling back to the focused name inside a glass bubble
+# for collections and items without a picture.
+# Item pictures, in order:
+#   system.image                  consoles, 3ds, apps (systems/<id>.png,
+#                                 systems/app-<id>.png)
+#   system.logo                   Favoritos and Recentes: the launcher gives
+#                                 collections no system.image, only the theme
+#                                 logos/favorites.png and logos/recent.png
+#   systems/${system.name}.png    Archer Player: the launcher looks for
+#                                 systems/app-:archer-player.png, a name
+#                                 Windows and Samba cannot hold, so the bubble
+#                                 goes under the app's display name.
+[[view.lista.systems.el]]
+id = "systems_title"
+kind = "text"
+text = "LIVEAREA"
+font = "semibold"
+size = 0.03
+color = "#FFFFFFD9"
+rect = { x = 0.06, y = 0.022, w = 0.45, h = 0.06 }
+align = "left"
+valign = "middle"
+shadow = { color = "#00000066", x = 0.0012, y = 0.002 }
+enter = { duration = 0.3 }
+
+[[view.lista.systems.el]]
+id = "systems_status"
+kind = "status"
+rect = { x = 0.62, y = 0.01, w = 0.345, h = 0.085 }
+color = "#FFFFFF"
+
+[[view.lista.systems.el]]
+id = "systems_grid"
+kind = "grid"
+of = "systems"
+columns = 4
+rows = 2
+spacing = "$gap"
+rect = { x = "$gx", y = "$gy", w = "$gw", h = "$gh" }
+opacity = 0.9
+item = { image = ["system.image", "system.logo", "systems/${system.name}.png"], fit = "contain", radius = "$bubble", fill = "#FFFFFF1F", text = "${item.name}", font = "semibold", size = 0.03, color = "#FFFFFF", wrap = true }
+selected = { scale = 1.12, opacity = 1, frame = { image = "images/focus_ring.png", slice = 24, scale = 1.0 } }
+enter = { from = "bottom", distance = 0.025, duration = 0.4 }
+
+[[view.lista.systems.el]]
+id = "systems_name"
+kind = "text"
+text = "${system.name}"
+font = "bold"
+size = 0.052
+color = "#FFFFFF"
+rect = { x = 0.07, y = "$name_y", w = 0.86, h = 0.075 }
+align = "center"
+valign = "middle"
+fit_text = "shrink"
+shadow = { color = "#02102EB3", x = 0.0015, y = 0.003 }
+enter = { from = "bottom", distance = 0.02, duration = 0.35, delay = 0.1 }
+select = { scale = 0.97, duration = 0.18 }
+
+[[view.lista.systems.el]]
+id = "systems_meta"
+kind = "text"
+text = "${system.games}"
+size = 0.031
+color = "#FFFFFFD1"
+rect = { x = 0.07, y = "$meta_y", w = 0.86, h = 0.05 }
+align = "center"
+valign = "middle"
+shadow = { color = "#02102E80", x = 0.0012, y = 0.002 }
+enter = { from = "bottom", distance = 0.015, duration = 0.35, delay = 0.15 }
+
+[[view.lista.systems.el]]
+id = "systems_hints"
+kind = "hints"
+rect = { x = 0.05, y = 0.93, w = 0.9, h = 0.055 }
+style = "outline"
+color = "#FFFFFF"
+
+# ---------------------------------------------------------------- Games
+# Games inside a console or a ports folder: a cover in a round glass bubble;
+# a game without a cover becomes a glass bubble with its name inside.
+[[view.lista.games.el]]
+id = "games_title"
+kind = "text"
+text = "${system.name}"
+font = "bold"
+size = 0.05
+color = "#FFFFFF"
+rect = { x = 0.06, y = 0.018, w = 0.56, h = 0.075 }
+align = "left"
+valign = "middle"
+fit_text = "shrink"
+shadow = { color = "#02102EB3", x = 0.0015, y = 0.003 }
+enter = { from = "left", distance = 0.02, duration = 0.35 }
+
+[[view.lista.games.el]]
+id = "games_count"
+kind = "text"
+text = "${system.games}"
+size = 0.03
+color = "#FFFFFFC7"
+rect = { x = 0.06, y = 0.094, w = 0.56, h = 0.042 }
+align = "left"
+valign = "middle"
+shadow = { color = "#02102E80", x = 0.0012, y = 0.002 }
+enter = { from = "left", distance = 0.015, duration = 0.35, delay = 0.08 }
+
+[[view.lista.games.el]]
+id = "games_status"
+kind = "status"
+rect = { x = 0.62, y = 0.01, w = 0.345, h = 0.085 }
+color = "#FFFFFF"
+
+[[view.lista.games.el]]
+id = "games_grid"
+kind = "grid"
+of = "games"
+columns = 4
+rows = 2
+spacing = "$gap"
+rect = { x = "$gx", y = "$gy", w = "$gw", h = "$gh" }
+opacity = 0.9
+item = { image = "game.cover", fit = "cover", radius = "$bubble", fill = "#FFFFFF26", text = "${item.name}", font = "semibold", size = 0.03, color = "#FFFFFF", wrap = true }
+selected = { scale = 1.12, opacity = 1, frame = { image = "images/focus_ring.png", slice = 24, scale = 1.0 } }
+enter = { from = "bottom", distance = 0.025, duration = 0.4 }
+
+[[view.lista.games.el]]
+id = "games_name"
+kind = "text"
+text = "${game.name}"
+font = "bold"
+size = 0.048
+color = "#FFFFFF"
+rect = { x = 0.06, y = "$name_y", w = 0.88, h = 0.075 }
+align = "center"
+valign = "middle"
+fit_text = "shrink"
+shadow = { color = "#02102EB3", x = 0.0015, y = 0.003 }
+enter = { from = "bottom", distance = 0.02, duration = 0.35, delay = 0.1 }
+select = { scale = 0.97, duration = 0.18 }
+
+[[view.lista.games.el]]
+id = "games_meta"
+kind = "text"
+text = "${game.genre}"
+size = 0.03
+color = "#FFFFFFC7"
+rect = { x = 0.06, y = "$meta_y", w = 0.88, h = 0.05 }
+align = "center"
+valign = "middle"
+shadow = { color = "#02102E80", x = 0.0012, y = 0.002 }
+enter = { from = "bottom", distance = 0.015, duration = 0.35, delay = 0.15 }
+
+[[view.lista.games.el]]
+id = "games_hints"
+kind = "hints"
+rect = { x = 0.05, y = 0.93, w = 0.9, h = 0.055 }
+style = "outline"
+color = "#FFFFFF"
